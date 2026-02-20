@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 FireBurger</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Roboto;
+background:#fff5ec;
+}
+
+header{
+background:#111;
+color:#fff;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-family:Bebas Neue;
+font-size:30px;
+}
+
+.hero{
+height:300px;
+background:url('https://images.unsplash.com/photo-1550547660-d9450f859349') center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#fff;
+font-size:40px;
+font-family:Bebas Neue;
+}
+
+.menu{
+padding:20px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.item{
+background:#fff;
+padding:15px;
+border-radius:10px;
+width:250px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.item img{
+width:100%;
+border-radius:10px;
+}
+
+.item button{
+background:#ff3c00;
+color:#fff;
+border:none;
+padding:10px;
+margin-top:10px;
+cursor:pointer;
+width:100%;
+}
+
+.item button:hover{
+background:#e63600;
+}
+
+#cart{
+position:fixed;
+right:20px;
+top:80px;
+width:300px;
+background:#fff;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#cart-items div{
+display:flex;
+justify-content:space-between;
+margin:5px 0;
+}
+
+input,select{
+width:100%;
+padding:8px;
+margin-top:5px;
+}
+
+#cart button{
+margin-top:10px;
+width:100%;
+padding:10px;
+background:#00c851;
+color:#fff;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<div class="logo">🔥 FireBurger</div>
+</header>
+
+<div class="hero">
+O sabor que incendeia!
+</div>
+
+<div class="menu">
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<h3>Clássico</h3>
+<p>Carne, queijo e molho</p>
+<b>R$ 22.90</b>
+<button onclick="addItem('Clássico',22.90)">Adicionar</button>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+<h3>Fire Spicy</h3>
+<p>Hambúrguer picante</p>
+<b>R$ 27.90</b>
+<button onclick="addItem('Fire Spicy',27.90)">Adicionar</button>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90">
+<h3>Veggie</h3>
+<p>Hambúrguer vegetariano</p>
+<b>R$ 24.90</b>
+<button onclick="addItem('Veggie',24.90)">Adicionar</button>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add">
+<h3>Combo Clássico</h3>
+<p>Hambúrguer + batata + refri</p>
+<b>R$ 34.90</b>
+<button onclick="addItem('Combo Clássico',34.90)">Adicionar</button>
+</div>
+
+</div>
+
+<div id="cart">
+
+<h3>🛒 Carrinho</h3>
+
+<div id="cart-items"></div>
+
+<p>Total: R$ <span id="total">0.00</span></p>
+
+<input id="nome" placeholder="Seu nome">
+
+<input id="telefone" placeholder="Seu WhatsApp">
+
+<select id="pagamento">
+<option value="">Pagamento</option>
+<option>Pix</option>
+<option>Dinheiro</option>
+<option>Cartão</option>
+</select>
+
+<select id="tipo">
+<option>Entrega</option>
+<option>Retirada</option>
+</select>
+
+<button onclick="enviarWhats()">Finalizar Pedido</button>
+
+</div>
+
+<script>
+
+let cart=[];
+
+function addItem(nome,preco){
+
+let item=cart.find(i=>i.nome===nome);
+
+if(item){
+item.qtd++;
+}else{
+cart.push({nome,preco,qtd:1});
+}
+
+updateCart();
+
+}
+
+function removeItem(nome){
+
+cart=cart.filter(i=>i.nome!==nome);
+
+updateCart();
+
+}
+
+function updateCart(){
+
+let div=document.getElementById("cart-items");
+
+div.innerHTML="";
+
+let total=0;
+
+cart.forEach(item=>{
+
+total+=item.preco*item.qtd;
+
+div.innerHTML+=`
+<div>
+${item.nome} x${item.qtd}
+<button onclick="removeItem('${item.nome}')">❌</button>
+</div>
+`;
+
+});
+
+document.getElementById("total").innerText=total.toFixed(2);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+}
+
+function enviarWhats(){
+
+let nome=document.getElementById("nome").value;
+let telefone=document.getElementById("telefone").value;
+let pagamento=document.getElementById("pagamento").value;
+let tipo=document.getElementById("tipo").value;
+
+let msg="🔥 Pedido FireBurger\n\n";
+
+msg+="Cliente: "+nome+"\n";
+msg+="Telefone: "+telefone+"\n";
+msg+="Tipo: "+tipo+"\n";
+msg+="Pagamento: "+pagamento+"\n\n";
+
+let total=0;
+
+cart.forEach(item=>{
+
+msg+=item.nome+" x"+item.qtd+"\n";
+
+total+=item.preco*item.qtd;
+
+});
+
+msg+="\nTotal: R$ "+total.toFixed(2);
+
+let numero="5575999999999";
+
+window.open("https://wa.me/"+numero+"?text="+encodeURIComponent(msg));
+
+}
+
+window.onload=()=>{
+
+let saved=localStorage.getItem("cart");
+
+if(saved){
+
+cart=JSON.parse(saved);
+
+updateCart();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
